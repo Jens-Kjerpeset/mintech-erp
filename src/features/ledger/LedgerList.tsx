@@ -213,6 +213,7 @@ export function LedgerList() {
               <div key={month} className="flex flex-col gap-3">
                 <button
                   onClick={() => toggleMonth(month)}
+                  aria-expanded={expandedMonths[month] ?? false}
                   className="bg-[var(--text-base)] text-[var(--bg-base)] px-4 py-3 font-black text-xl tracking-widest text-left flex justify-between items-center active:scale-95 transition-transform border-4 border-[var(--border-brutal)] group"
                 >
                   <span>{month}</span>

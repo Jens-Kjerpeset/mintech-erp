@@ -78,23 +78,23 @@ export function ContactDetailSheet({ contact, onClose }: { contact: Contact | nu
       <div
         {...bind()}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 flex flex-col bg-white border-t-4 border-black rounded-t-2xl shadow-[0_-4px_0_0_rgba(0,0,0,0.1)] transition-transform duration-300 h-[85vh]",
+          "fixed inset-x-0 bottom-0 z-50 flex flex-col bg-[var(--card-bg)] border-t-4 border-[var(--border-brutal)] rounded-t-2xl shadow-[0_-4px_0_0_rgba(0,0,0,0.1)] transition-transform duration-300 h-[85vh]",
           isOpen ? "translate-y-0" : "translate-y-full",
           isEditing ? "" : "touch-none" 
         )}
       >
         <div className="w-full flex justify-center py-4 cursor-grab active:cursor-grabbing shrink-0 mt-2">
-          <div className="w-12 h-1.5 bg-zinc-300 rounded-full" />
+          <div className="w-12 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full" />
         </div>
         
         {contact && (
           <div className="flex flex-col h-full overflow-hidden">
             {/* Header */}
-            <div className="px-6 flex justify-between items-start mb-4 flex-none border-b-4 border-black pb-4">
+            <div className="px-6 flex justify-between items-start mb-4 flex-none border-b-4 border-[var(--border-brutal)] pb-4">
               <div>
                 <h2 className="text-2xl font-black tracking-widest">{contact.name}</h2>
                 <div className="flex items-center gap-3 mt-2">
-                  <span className="font-bold text-xs bg-black text-white px-2 py-1 tracking-widest">
+                  <span className="font-bold text-xs bg-[var(--text-base)] text-[var(--bg-base)] px-2 py-1 tracking-widest">
                     {contact.relationType}
                   </span>
                 </div>
@@ -115,23 +115,23 @@ export function ContactDetailSheet({ contact, onClose }: { contact: Contact | nu
                   />
                 ) : (
                   <div className="space-y-6">
-                    <div className="bg-zinc-50 p-6 border-2 border-black space-y-4">
+                    <div className="bg-[var(--muted-bg)] p-6 border-2 border-[var(--border-brutal)] space-y-4">
                         <div>
-                           <div className="font-bold text-xs text-zinc-500 tracking-widest mb-1">{t('contact_detail.type')}</div>
+                           <div className="font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest mb-1">{t('contact_detail.type')}</div>
                            <div className="font-black text-lg">{contact.relationType === 'Kunde' ? t('contacts.filter_customer') : contact.relationType === 'Leverandør' ? t('contacts.filter_vendor') : contact.relationType}</div>
                         </div>
                         {contact.orgNumber && (
                            <div>
-                              <div className="font-bold text-xs text-zinc-500 tracking-widest mb-1">{t('contact_detail.org_number')}</div>
+                              <div className="font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest mb-1">{t('contact_detail.org_number')}</div>
                               <div className="font-mono font-black text-lg">{contact.orgNumber}</div>
                            </div>
                         )}
                         <div>
-                           <div className="font-bold text-xs text-zinc-500 tracking-widest mb-1">{t('contact_detail.email')}</div>
+                           <div className="font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest mb-1">{t('contact_detail.email')}</div>
                            <div className="font-black text-lg">{contact.email || '-'}</div>
                         </div>
                         <div>
-                           <div className="font-bold text-xs text-zinc-500 tracking-widest mb-1">{t('contact_detail.credit_days')}</div>
+                           <div className="font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest mb-1">{t('contact_detail.credit_days')}</div>
                            <div className="font-black text-lg">{contact.paymentTermsDays || 14} {t('contact_detail.days')}</div>
                         </div>
                     </div>
@@ -141,9 +141,9 @@ export function ContactDetailSheet({ contact, onClose }: { contact: Contact | nu
 
             {/* Sticky Action Footer - Only show if not editing, as form has its own save */}
              {!isEditing && (
-              <div className="flex-none p-4 bg-white border-t-4 border-black sticky bottom-0 flex gap-4 pb-8 w-full z-10">
+              <div className="flex-none p-4 bg-[var(--card-bg)] border-t-4 border-[var(--border-brutal)] sticky bottom-0 flex gap-4 pb-8 w-full z-10">
                  <Button 
-                   className="flex-1 h-14 text-lg bg-black text-white hover:bg-zinc-800" 
+                   className="flex-1 h-14 text-lg bg-[var(--text-base)] text-[var(--bg-base)] hover:bg-[var(--text-base)]/85" 
                    onClick={() => setIsEditing(true)}
                  >
                     <FontAwesomeIcon icon={faEdit} className="mr-2" /> {t('contact_detail.edit')}

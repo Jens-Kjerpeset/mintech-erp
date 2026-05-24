@@ -12,6 +12,7 @@ export function AppLayout() {
   const toggleBottomSheet = useAppStore(state => state.toggleBottomSheet);
   const theme = useAppStore(state => state.theme);
   const setLanguage = useAppStore(state => state.setLanguage);
+  const language = useAppStore(state => state.language);
   const [imageError, setImageError] = useState(false);
 
   const { data: settings } = useQuery({
@@ -42,6 +43,10 @@ export function AppLayout() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   return (
     <div className="min-h-screen bg-[var(--bg-base)] flex flex-col">
       <header className="fixed top-0 inset-x-0 z-30 h-16 bg-[var(--card-bg)] border-b-2 border-[var(--border-brutal)] flex items-center justify-between px-4">
@@ -49,7 +54,7 @@ export function AppLayout() {
           {settings?.logoUrl && !imageError && (
             <img 
               src={settings.logoUrl} 
-              alt="Company Logo" 
+              alt={`${settings.companyName || 'Company'} Logo`} 
               className="h-8 w-auto object-contain shrink-0 rounded-sm" 
               onError={() => setImageError(true)}
             />

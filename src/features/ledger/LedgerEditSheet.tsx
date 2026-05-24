@@ -78,18 +78,18 @@ export function LedgerEditSheet({ transaction, onClose }: { transaction: Transac
       <div
         {...bind()}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 flex flex-col bg-white border-t-4 border-black rounded-t-2xl shadow-[0_-4px_0_0_rgba(0,0,0,0.1)] transition-transform duration-300 h-[85vh]",
+          "fixed inset-x-0 bottom-0 z-50 flex flex-col bg-[var(--card-bg)] border-t-4 border-[var(--border-brutal)] rounded-t-2xl shadow-[0_-4px_0_0_rgba(0,0,0,0.1)] transition-transform duration-300 h-[85vh]",
           isOpen ? "translate-y-0" : "translate-y-full",
           "touch-none"
         )}
       >
         <div className="w-full flex justify-center py-4 cursor-grab active:cursor-grabbing">
-          <div className="w-12 h-1.5 bg-zinc-300 rounded-full" />
+          <div className="w-12 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full" />
         </div>
         
         {transaction && (
           <div className="flex-1 px-6 pb-8 flex flex-col h-full overflow-y-auto">
-            <div className="flex justify-between items-center mb-6 border-b-4 border-black pb-2">
+            <div className="flex justify-between items-center mb-6 border-b-4 border-[var(--border-brutal)] pb-2 text-[var(--text-base)]">
               <h2 className="text-2xl font-black tracking-widest">{t('ledger_edit.title')}</h2>
               <Button type="button" variant="outline" size="icon" onClick={onClose}>
                 <FontAwesomeIcon icon={faTimes} />
@@ -97,28 +97,28 @@ export function LedgerEditSheet({ transaction, onClose }: { transaction: Transac
             </div>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-              <div className="bg-zinc-100 p-4 border-4 border-black mb-6">
-                <span className="block font-bold text-sm text-zinc-500 tracking-widest">{new Date(transaction.date).toLocaleDateString('no-NO')}</span>
+              <div className="bg-[var(--muted-bg)] p-4 border-4 border-[var(--border-brutal)] mb-6 text-[var(--text-base)]">
+                <span className="block font-bold text-sm text-zinc-500 dark:text-zinc-400 tracking-widest">{new Date(transaction.date).toLocaleDateString('no-NO')}</span>
                 <span className="block font-black text-xl overflow-hidden text-ellipsis whitespace-nowrap">{transaction.description || t('ledger.no_description')}</span>
                 <span className={cn("block font-black text-3xl mt-2 font-mono", transaction.type === 'income' ? 'text-green-600' : 'text-red-600')}>
                   {transaction.type === 'income' ? '+' : '-'}{transaction.amount.toLocaleString('no-NO')} kr
                 </span>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 text-[var(--text-base)]">
                 <label className="font-bold text-sm tracking-wider">{t('ledger_edit.category')}</label>
                 <input 
                   {...register('category')} 
-                  className="w-full border-2 border-black px-4 py-3 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-black relative z-10"
+                  className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] relative z-10"
                 />
                 {errors.category && <p className="text-red-600 font-bold text-xs">{errors.category.message}</p>}
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 text-[var(--text-base)]">
                 <label className="font-bold text-sm tracking-wider">{t('ledger_edit.status')}</label>
                 <input 
                   {...register('status')} 
-                  className="w-full border-2 border-black px-4 py-3 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-black relative z-10"
+                  className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] relative z-10"
                 />
                 {errors.status && <p className="text-red-600 font-bold text-xs">{errors.status.message}</p>}
               </div>

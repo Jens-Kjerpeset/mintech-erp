@@ -68,10 +68,10 @@ export function ContactForm({ onSuccess, initialData }: { onSuccess?: () => void
           <label className="font-bold text-sm tracking-wider">{t('contact_form.relation_type')}</label>
           <select 
             {...register('relationType')} 
-            className="w-full border-2 border-black px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           >
-            <option value="Kunde">{t('contact_form.customer')}</option>
-            <option value="Leverandør">{t('contact_form.vendor')}</option>
+            <option value="Kunde" className="bg-[var(--card-bg)] text-[var(--text-base)]">{t('contact_form.customer')}</option>
+            <option value="Leverandør" className="bg-[var(--card-bg)] text-[var(--text-base)]">{t('contact_form.vendor')}</option>
           </select>
         </div>
 
@@ -79,7 +79,7 @@ export function ContactForm({ onSuccess, initialData }: { onSuccess?: () => void
           <label className="font-bold text-sm tracking-wider">{t('contact_form.name')}</label>
           <input 
             {...register('name')} 
-            className="w-full border-2 border-black px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-black"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           />
           {errors.name && <p className="text-red-600 font-bold text-xs">{errors.name.message}</p>}
         </div>
@@ -88,7 +88,7 @@ export function ContactForm({ onSuccess, initialData }: { onSuccess?: () => void
           <label className="font-bold text-sm tracking-wider">{t('contact_form.org_number')} {relationType === 'Leverandør' ? '*' : '(For B2B)'}</label>
           <input 
             {...register('orgNumber')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-black"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           />
           {errors.orgNumber && <p className="text-red-600 font-bold text-xs">{errors.orgNumber.message}</p>}
         </div>
@@ -97,7 +97,7 @@ export function ContactForm({ onSuccess, initialData }: { onSuccess?: () => void
           <label className="font-bold text-sm tracking-wider">{t('contact_form.email')}</label>
           <input 
             {...register('email')} 
-            className="w-full border-2 border-black px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-black"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           />
           {errors.email && <p className="text-red-600 font-bold text-xs">{errors.email.message}</p>}
         </div>
@@ -107,7 +107,7 @@ export function ContactForm({ onSuccess, initialData }: { onSuccess?: () => void
           <input 
             type="number"
             {...register('paymentTermsDays')} 
-            className="w-full border-2 border-black px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-black relative z-10"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] relative z-10"
           />
         </div>
       </div>

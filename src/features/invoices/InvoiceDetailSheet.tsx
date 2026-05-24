@@ -104,12 +104,12 @@ export function InvoiceDetailSheet({ invoice, onClose }: { invoice: Invoice | nu
 
       <div
         {...bind()}
-        className={cn("fixed inset-x-0 bottom-0 z-50 flex flex-col bg-white border-t-4 border-black rounded-t-2xl shadow-[0_-4px_0_0_rgba(0,0,0,0.1)] touch-none transition-transform duration-300 h-[85vh]",
+        className={cn("fixed inset-x-0 bottom-0 z-50 flex flex-col bg-[var(--card-bg)] border-t-4 border-[var(--border-brutal)] rounded-t-2xl shadow-[0_-4px_0_0_rgba(0,0,0,0.1)] touch-none transition-transform duration-300 h-[85vh]",
           isOpen ? "translate-y-0" : "translate-y-full"
         )}
       >
         <div className="w-full flex justify-center py-4 cursor-grab active:cursor-grabbing shrink-0 mt-2">
-          <div className="w-12 h-1.5 bg-zinc-300 rounded-full" />
+          <div className="w-12 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full" />
         </div>
         
         {invoice && (
@@ -119,10 +119,10 @@ export function InvoiceDetailSheet({ invoice, onClose }: { invoice: Invoice | nu
               <div>
                 <h2 className="text-2xl font-black tracking-widest">{invoice.clientName}</h2>
                 <div className="flex items-center gap-3 mt-2">
-                  <span className="font-bold text-xs bg-black text-white px-2 py-1 tracking-widest">ID: {invoice.id.split('-')[0]}</span>
+                  <span className="font-bold text-xs bg-[var(--text-base)] text-[var(--bg-base)] px-2 py-1 tracking-widest">ID: {invoice.id.split('-')[0]}</span>
                   <span className={cn("font-bold text-xs px-2 py-1 tracking-widest border-2",
-                    invoice.status === 'paid' ? "border-green-600 text-green-700 bg-green-50" : 
-                    invoice.status === 'overdue' ? "border-red-600 text-red-700 bg-red-50" : "border-yellow-500 text-yellow-700 bg-yellow-50"
+                    invoice.status === 'paid' ? "border-green-600 text-green-700 bg-green-50 dark:bg-green-950/20 dark:text-green-400" : 
+                    invoice.status === 'overdue' ? "border-red-600 text-red-700 bg-red-50 dark:bg-red-950/20 dark:text-red-400" : "border-yellow-500 text-yellow-700 bg-yellow-50 dark:bg-yellow-950/20 dark:text-yellow-400"
                   )}>
                     {invoice.status}
                   </span>
@@ -136,38 +136,38 @@ export function InvoiceDetailSheet({ invoice, onClose }: { invoice: Invoice | nu
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto px-6 pb-6">
               <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-4 bg-zinc-50 p-4 border-2 border-black">
+                <div className="grid grid-cols-2 gap-4 bg-[var(--muted-bg)] p-4 border-2 border-[var(--border-brutal)]">
                   <div>
-                    <span className="block font-bold text-xs text-zinc-500 tracking-widest">{t('invoice_detail.issue_date')}</span>
+                    <span className="block font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest">{t('invoice_detail.issue_date')}</span>
                     <span className="font-mono font-bold text-lg">{new Date(invoice.issueDate).toLocaleDateString('no-NO')}</span>
                   </div>
                   <div>
-                    <span className="block font-bold text-xs text-zinc-500 tracking-widest">{t('invoice_detail.due_date')}</span>
+                    <span className="block font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest">{t('invoice_detail.due_date')}</span>
                     <span className="font-mono font-bold text-lg">{new Date(invoice.dueDate).toLocaleDateString('no-NO')}</span>
                   </div>
                 </div>
 
-                <div className="border-4 border-black">
-                  <div className="bg-black text-white p-3 font-bold tracking-widest text-sm flex justify-between">
+                <div className="border-4 border-[var(--border-brutal)]">
+                  <div className="bg-[var(--text-base)] text-[var(--bg-base)] p-3 font-bold tracking-widest text-sm flex justify-between">
                     <span>{t('invoice_detail.line_items')}</span>
                   </div>
-                  <div className="divide-y-2 divide-black">
+                  <div className="divide-y-2 divide-[var(--border-brutal)]">
                     {invoice.items.map((item, idx) => (
-                      <div key={idx} className="p-3 bg-white">
+                      <div key={idx} className="p-3 bg-[var(--card-bg)]">
                         <div className="font-bold">{item.description}</div>
                         <div className="flex justify-between items-center mt-2 text-sm">
-                          <span className="text-zinc-500 font-bold">{item.quantity} x {item.price.toLocaleString('no-NO')} kr</span>
+                          <span className="text-zinc-500 dark:text-zinc-400 font-bold">{item.quantity} x {item.price.toLocaleString('no-NO')} kr</span>
                           <span className="font-mono font-bold text-lg">{(item.quantity * item.price).toLocaleString('no-NO')} kr</span>
                         </div>
                       </div>
                     ))}
                   </div>
-                  <div className="bg-zinc-100 p-4 space-y-2 border-t-2 border-black font-mono">
-                    <div className="flex justify-between items-center text-sm font-bold text-zinc-600">
+                  <div className="bg-[var(--muted-bg)] p-4 space-y-2 border-t-2 border-[var(--border-brutal)] font-mono">
+                    <div className="flex justify-between items-center text-sm font-bold text-zinc-600 dark:text-zinc-400">
                       <span className="font-sans tracking-widest">{t('invoice_detail.subtotal')}</span>
                       <span>{invoice.subtotal.toLocaleString('no-NO')} kr</span>
                     </div>
-                    <div className="flex justify-between items-center text-sm font-bold text-zinc-600 border-b border-zinc-300 pb-2">
+                    <div className="flex justify-between items-center text-sm font-bold text-zinc-600 dark:text-zinc-400 border-b border-[var(--border-brutal)]/20 pb-2">
                        <span className="font-sans tracking-widest">{t('invoice_detail.vat')} ({invoice.taxRate}%)</span>
                        <span>{(invoice.total - invoice.subtotal).toLocaleString('no-NO')} kr</span>
                     </div>
@@ -181,7 +181,7 @@ export function InvoiceDetailSheet({ invoice, onClose }: { invoice: Invoice | nu
             </div>
 
             {/* Sticky Action Footer */}
-            <div className="flex-none p-4 bg-white border-t-4 border-black sticky bottom-0 space-y-3 pb-8 w-full z-10">
+            <div className="flex-none p-4 bg-[var(--card-bg)] border-t-4 border-[var(--border-brutal)] sticky bottom-0 space-y-3 pb-8 w-full z-10">
                <Button 
                  variant="outline" 
                  className="w-full text-lg h-14" 
@@ -197,7 +197,7 @@ export function InvoiceDetailSheet({ invoice, onClose }: { invoice: Invoice | nu
                
                {invoice.status !== 'paid' && (
                  <Button 
-                   className="w-full text-lg h-14 bg-black hover:bg-zinc-800 text-white" 
+                   className="w-full text-lg h-14 bg-[var(--text-base)] hover:bg-[var(--text-base)]/85 text-[var(--bg-base)]" 
                    onClick={handleMarkAsPaid}
                    disabled={updateMutation.isPending}
                  >

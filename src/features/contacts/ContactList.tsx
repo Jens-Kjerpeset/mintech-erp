@@ -27,7 +27,7 @@ export function ContactList() {
 
   return (
     <div className="space-y-6 pb-20">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-4 border-black pb-4 gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-4 border-[var(--border-brutal)] pb-4 gap-4">
         <h1 className="text-3xl font-black tracking-widest">{t('contacts.title')}</h1>
         
         <Dialog.Root open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -37,9 +37,9 @@ export function ContactList() {
             </Button>
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" />
-            <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] bg-white border-4 border-black p-6 shadow-[8px_8px_0_0_rgba(0,0,0,1)] max-h-[90vh] overflow-y-auto outline-none">
-                <div className="flex justify-between items-center mb-6 border-b-2 border-black pb-2">
+            <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" />
+            <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] bg-[var(--card-bg)] border-4 border-[var(--border-brutal)] p-6 shadow-[8px_8px_0_0_rgba(0,0,0,1)] dark:shadow-[8px_8px_0_0_rgba(24,24,27,1)] max-h-[90vh] overflow-y-auto outline-none text-[var(--text-base)]">
+                <div className="flex justify-between items-center mb-6 border-b-2 border-[var(--border-brutal)] pb-2">
                   <Dialog.Title className="text-2xl font-black tracking-widest">{t('contacts.new_contact')}</Dialog.Title>
                   <Dialog.Close asChild>
                     <Button variant="outline" size="icon">
@@ -54,7 +54,7 @@ export function ContactList() {
       </div>
 
       {/* Brutalist Custom Toggle Group Filter */}
-      <div className="flex bg-white border-4 border-black rounded-none shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:shadow-none transition-shadow mb-6">
+      <div className="flex bg-[var(--card-bg)] border-4 border-[var(--border-brutal)] rounded-none shadow-[4px_4px_0_0_rgba(0,0,0,1)] dark:shadow-[4px_4px_0_0_rgba(24,24,27,1)] hover:shadow-none transition-shadow mb-6">
          {[
            { val: 'Alle', label: t('contacts.filter_all') },
            { val: 'Kunde', label: t('contacts.filter_customer') },
@@ -63,8 +63,8 @@ export function ContactList() {
             <button
                key={tab.val}
                onClick={() => setFilter(tab.val as any)}
-               className={cn("flex-1 py-3 font-black tracking-widest text-sm transition-colors border-r-4 border-black last:border-r-0 focus:outline-none",
-                 filter === tab.val ?"bg-black text-white" :"bg-white text-black hover:bg-zinc-100"
+               className={cn("flex-1 py-3 font-black tracking-widest text-sm transition-colors border-r-4 border-[var(--border-brutal)] last:border-r-0 focus:outline-none",
+                 filter === tab.val ?"bg-[var(--text-base)] text-[var(--bg-base)]" :"bg-[var(--card-bg)] text-[var(--text-base)] hover:bg-[var(--muted-bg)]"
                )}
             >
                {tab.label}
@@ -82,7 +82,7 @@ export function ContactList() {
                onClick={() => setSelectedContact(contact)}
                className="w-full text-left active:scale-[0.98] transition-transform duration-100 ease-in-out focus:outline-none block"
             >
-               <Card className="hover:bg-zinc-50 transition-colors border-2 border-black w-full min-h-[96px]">
+               <Card className="hover:bg-[var(--muted-bg)] transition-colors border-2 border-[var(--border-brutal)] w-full min-h-[96px]">
                  <CardContent className="p-5 flex flex-col gap-3">
                    {/* Top Row: Name and Icon */}
                    <div className="flex items-start gap-3">
@@ -90,17 +90,17 @@ export function ContactList() {
                        <FontAwesomeIcon icon={contact.relationType ==='Leverandør' ? faBuilding : faUser} className="text-2xl text-zinc-400" />
                      </div>
                      <div className="w-full truncate">
-                        <h3 className="font-bold text-xl leading-tight truncate">{contact.name}</h3>
+                        <h3 className="font-bold text-xl leading-tight truncate text-[var(--text-base)]">{contact.name}</h3>
                      </div>
                    </div>
-
+ 
                    {/* Bottom Row / Chips: Type and OrgNumber */}
                    <div className="flex flex-wrap gap-2 pl-[42px] mt-1">
-                     <span className="font-bold text-[11px] tracking-widest bg-black text-white px-2 py-1 leading-none rounded-sm">
+                     <span className="font-bold text-[11px] tracking-widest bg-[var(--text-base)] text-[var(--bg-base)] px-2 py-1 leading-none rounded-sm">
                         {contact.relationType === 'Kunde' ? t('contacts.filter_customer') : contact.relationType === 'Leverandør' ? t('contacts.filter_vendor') : contact.relationType}
                      </span>
                      {contact.orgNumber && (
-                        <span className="font-mono font-bold text-[11px] tracking-widest border-2 border-black px-2 py-0.5 leading-none rounded-sm text-zinc-600 bg-white">
+                        <span className="font-mono font-bold text-[11px] tracking-widest border-2 border-[var(--border-brutal)] px-2 py-0.5 leading-none rounded-sm text-zinc-600 dark:text-zinc-400 bg-[var(--card-bg)]">
                           {t('contacts.org')} {contact.orgNumber}
                         </span>
                      )}
@@ -111,7 +111,7 @@ export function ContactList() {
           ))}
           
           {filteredContacts.length === 0 && (
-            <div className="col-span-full p-8 text-center border-4 border-black border-dashed font-black text-xl text-zinc-400 tracking-widest">
+            <div className="col-span-full p-8 text-center border-4 border-[var(--border-brutal)] border-dashed font-black text-xl text-zinc-400 tracking-widest">
               {t('contacts.no_contacts')}
             </div>
           )}

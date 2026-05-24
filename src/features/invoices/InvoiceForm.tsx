@@ -106,7 +106,7 @@ export function InvoiceForm() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-20 pt-4">
-      <div className="flex flex-col items-start gap-6 border-b-4 border-black pb-4">
+      <div className="flex flex-col items-start gap-6 border-b-4 border-[var(--border-brutal)] pb-4">
         {/* Navigation Action */}
         <button 
           onClick={() => navigate(-1)} 
@@ -131,11 +131,11 @@ export function InvoiceForm() {
               <label className="font-bold text-sm tracking-wider">{t('invoice_form.select_client')}</label>
               <select 
                 {...register('contactId')} 
-                className="w-full border-2 border-black px-4 py-2 font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+                className="w-full border-2 border-[var(--border-brutal)] px-4 py-2 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
               >
-                <option value="">{t('invoice_form.select_placeholder')}</option>
+                <option value="" className="bg-[var(--card-bg)] text-[var(--text-base)]">{t('invoice_form.select_placeholder')}</option>
                 {contacts?.filter(c => c.relationType === 'Kunde' || c.relationType === 'Alle').map(contact => (
-                   <option key={contact.id} value={contact.id}>{contact.name} ({contact.orgNumber || t('invoice_form.no_org')})</option>
+                   <option key={contact.id} value={contact.id} className="bg-[var(--card-bg)] text-[var(--text-base)]">{contact.name} ({contact.orgNumber || t('invoice_form.no_org')})</option>
                 ))}
               </select>
               {errors.contactId && <p className="text-red-600 font-bold text-xs">{errors.contactId.message}</p>}
@@ -152,7 +152,7 @@ export function InvoiceForm() {
               <input 
                 type="date"
                 {...register('issueDate')} 
-                className="w-full border-2 border-black px-4 py-2 font-bold focus:outline-none focus:ring-2 focus:ring-black"
+                className="w-full border-2 border-[var(--border-brutal)] px-4 py-2 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
               />
             </div>
             <div className="space-y-2">
@@ -160,7 +160,7 @@ export function InvoiceForm() {
               <input 
                 type="date"
                 {...register('dueDate')} 
-                className="w-full border-2 border-black px-4 py-2 font-bold focus:outline-none focus:ring-2 focus:ring-black bg-zinc-100"
+                className="w-full border-2 border-[var(--border-brutal)] px-4 py-2 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--muted-bg)] text-[var(--text-base)]"
                 readOnly
               />
             </div>
@@ -176,22 +176,22 @@ export function InvoiceForm() {
           </CardHeader>
           <CardContent className="space-y-4">
             {fields.map((field, index) => (
-              <div key={field.id} className="flex flex-col md:flex-row gap-4 items-start md:items-center bg-zinc-50 p-4 border-2 border-black">
+              <div key={field.id} className="flex flex-col md:flex-row gap-4 items-start md:items-center bg-[var(--muted-bg)] p-4 border-2 border-[var(--border-brutal)]">
                 <div className="flex-1 space-y-2 w-full">
-                  <input placeholder={t('invoice_form.desc_placeholder')} {...register(`items.${index}.description`)} className="w-full border-2 border-black px-4 py-2 font-bold focus:outline-none" />
+                  <input placeholder={t('invoice_form.desc_placeholder')} {...register(`items.${index}.description`)} className="w-full border-2 border-[var(--border-brutal)] px-4 py-2 font-bold focus:outline-none bg-[var(--card-bg)] text-[var(--text-base)]" />
                   {errors.items?.[index]?.description && <p className="text-red-600 font-bold text-xs">{errors.items[index]?.description?.message}</p>}
                 </div>
                 <div className="w-full md:w-24 space-y-2">
-                   <input type="number" placeholder={t('invoice_form.qty_placeholder')} {...register(`items.${index}.quantity`)} className="w-full border-2 border-black px-4 py-2 font-bold focus:outline-none" />
+                   <input type="number" placeholder={t('invoice_form.qty_placeholder')} {...register(`items.${index}.quantity`)} className="w-full border-2 border-[var(--border-brutal)] px-4 py-2 font-bold focus:outline-none bg-[var(--card-bg)] text-[var(--text-base)]" />
                 </div>
                 <div className="w-full md:w-32 space-y-2">
-                   <input type="number" step="0.01" placeholder={t('invoice_form.price_placeholder')} {...register(`items.${index}.price`)} className="w-full border-2 border-black px-4 py-2 font-bold focus:outline-none" />
+                   <input type="number" step="0.01" placeholder={t('invoice_form.price_placeholder')} {...register(`items.${index}.price`)} className="w-full border-2 border-[var(--border-brutal)] px-4 py-2 font-bold focus:outline-none bg-[var(--card-bg)] text-[var(--text-base)]" />
                 </div>
                  <div className="w-full md:w-24 space-y-2">
-                   <select {...register(`items.${index}.vatRate`)} className="w-full border-2 border-black px-4 py-2 font-bold focus:outline-none bg-white">
-                      <option value={25}>25%</option>
-                      <option value={15}>15%</option>
-                      <option value={0}>0%</option>
+                   <select {...register(`items.${index}.vatRate`)} className="w-full border-2 border-[var(--border-brutal)] px-4 py-2 font-bold focus:outline-none bg-[var(--card-bg)] text-[var(--text-base)]">
+                      <option value={25} className="bg-[var(--card-bg)] text-[var(--text-base)]">25%</option>
+                      <option value={15} className="bg-[var(--card-bg)] text-[var(--text-base)]">15%</option>
+                      <option value={0} className="bg-[var(--card-bg)] text-[var(--text-base)]">0%</option>
                    </select>
                 </div>
                 <Button type="button" variant="destructive" size="icon" onClick={() => remove(index)} className="w-full md:w-auto h-[44px]">
@@ -203,14 +203,14 @@ export function InvoiceForm() {
           </CardContent>
         </Card>
 
-        <Card className="bg-black text-white">
+        <Card className="bg-[var(--text-base)] text-[var(--bg-base)]">
            <CardContent className="p-6">
-             <div className="flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
-               <span className="font-bold tracking-widest text-zinc-400">{t('invoice_detail.subtotal')}</span>
+             <div className="flex justify-between items-center border-b border-[var(--bg-base)]/20 pb-4 mb-4">
+               <span className="font-bold tracking-widest opacity-60">{t('invoice_detail.subtotal')}</span>
                <span className="font-black text-xl">{subtotal.toLocaleString('no-NO')} kr</span>
              </div>
-             <div className="flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
-               <span className="font-bold tracking-widest text-zinc-400">{t('invoice_detail.vat')}</span>
+             <div className="flex justify-between items-center border-b border-[var(--bg-base)]/20 pb-4 mb-4">
+               <span className="font-bold tracking-widest opacity-60">{t('invoice_detail.vat')}</span>
                <span className="font-black text-xl">{totalVat.toLocaleString('no-NO')} kr</span>
              </div>
              <div className="flex justify-between items-center">

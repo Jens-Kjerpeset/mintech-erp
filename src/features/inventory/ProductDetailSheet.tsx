@@ -91,26 +91,26 @@ export function ProductDetailSheet({ product, onClose }: { product: Product | nu
 
       <div
         {...bind()}
-        className={cn("fixed inset-x-0 bottom-0 z-50 flex flex-col bg-white border-t-4 border-black rounded-t-2xl shadow-[0_-4px_0_0_rgba(0,0,0,0.1)] transition-transform duration-300 h-[85vh]",
+        className={cn("fixed inset-x-0 bottom-0 z-50 flex flex-col bg-[var(--card-bg)] border-t-4 border-[var(--border-brutal)] rounded-t-2xl shadow-[0_-4px_0_0_rgba(0,0,0,0.1)] transition-transform duration-300 h-[85vh]",
           isOpen ?"translate-y-0" :"translate-y-full",
           isEditing ?"" :"touch-none" 
         )}
       >
         <div className="w-full flex justify-center py-4 cursor-grab active:cursor-grabbing shrink-0 mt-2">
-          <div className="w-12 h-1.5 bg-zinc-300 rounded-full" />
+          <div className="w-12 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full" />
         </div>
         
         {product && (
           <div className="flex flex-col h-full overflow-hidden">
             {/* Header */}
-            <div className="px-6 flex justify-between items-start mb-4 flex-none border-b-4 border-black pb-4">
+            <div className="px-6 flex justify-between items-start mb-4 flex-none border-b-4 border-[var(--border-brutal)] pb-4">
               <div>
                 <h2 className="text-2xl font-black tracking-widest">{product.name}</h2>
                 <div className="flex items-center gap-3 mt-1">
-                  <span className="font-bold text-sm bg-zinc-200 text-zinc-700 px-2 py-0.5 tracking-widest font-mono">
+                  <span className="font-bold text-sm bg-[var(--muted-bg)] text-[var(--text-base)] opacity-85 border border-[var(--border-brutal)]/30 px-2 py-0.5 tracking-widest font-mono">
                     SKU: {product.sku}
                   </span>
-                  <span className="font-bold text-xs bg-black text-white px-2 py-1 tracking-widest">
+                  <span className="font-bold text-xs bg-[var(--text-base)] text-[var(--bg-base)] px-2 py-1 tracking-widest">
                     {product.type ==='service' ? t('product_detail.service') : t('product_detail.physical')}
                   </span>
                 </div>
@@ -131,13 +131,13 @@ export function ProductDetailSheet({ product, onClose }: { product: Product | nu
                   <div className="space-y-6">
                     {/* Stepper Control - Only for physical items */}
                     {product.type !=='service' && (
-                        <div className="bg-black p-4 text-white flex flex-col items-center gap-4">
-                           <span className="font-bold tracking-widest text-sm text-zinc-400">{t('product_detail.active_stock')}</span>
-                           <div className="flex items-center justify-between w-full max-w-[250px] bg-white text-black p-1 border-2 border-black">
+                        <div className="bg-[var(--text-base)] p-4 text-[var(--bg-base)] flex flex-col items-center gap-4">
+                           <span className="font-bold tracking-widest text-sm opacity-70">{t('product_detail.active_stock')}</span>
+                           <div className="flex items-center justify-between w-full max-w-[250px] bg-[var(--card-bg)] text-[var(--text-base)] p-1 border-2 border-[var(--border-brutal)]">
                                <button 
                                  onClick={() => handleAdjustStock(-1)} 
                                  disabled={(product.stockQuantity || 0) <= 0 || updateMutation.isPending}
-                                 className="w-14 h-14 bg-zinc-100 hover:bg-zinc-200 active:bg-zinc-300 disabled:opacity-50 flex items-center justify-center border-r-2 border-black focus:outline-none"
+                                 className="w-14 h-14 bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)]/80 disabled:opacity-50 flex items-center justify-center border-r-2 border-[var(--border-brutal)] focus:outline-none"
                                >
                                   <FontAwesomeIcon icon={faMinus} className="text-xl" />
                                </button>
@@ -149,7 +149,7 @@ export function ProductDetailSheet({ product, onClose }: { product: Product | nu
                                <button 
                                  onClick={() => handleAdjustStock(1)} 
                                  disabled={updateMutation.isPending}
-                                 className="w-14 h-14 bg-zinc-100 hover:bg-zinc-200 active:bg-zinc-300 disabled:opacity-50 flex items-center justify-center border-l-2 border-black focus:outline-none"
+                                 className="w-14 h-14 bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)]/80 disabled:opacity-50 flex items-center justify-center border-l-2 border-[var(--border-brutal)] focus:outline-none"
                                >
                                   <FontAwesomeIcon icon={faPlus} className="text-xl" />
                                </button>
@@ -158,24 +158,24 @@ export function ProductDetailSheet({ product, onClose }: { product: Product | nu
                     )}
 
                     <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-zinc-50 p-4 border-2 border-black text-center">
-                           <div className="font-bold text-xs text-zinc-500 tracking-widest mb-1">{t('product_detail.sales_price')}</div>
+                        <div className="bg-[var(--muted-bg)] p-4 border-2 border-[var(--border-brutal)] text-center">
+                           <div className="font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest mb-1">{t('product_detail.sales_price')}</div>
                            <div className="font-mono font-black text-xl">{product.salesPriceIncVat.toLocaleString('no-NO')} kr</div>
                         </div>
-                        <div className="bg-zinc-50 p-4 border-2 border-black text-center">
-                           <div className="font-bold text-xs text-zinc-500 tracking-widest mb-1">{t('product_detail.cost_price')}</div>
+                        <div className="bg-[var(--muted-bg)] p-4 border-2 border-[var(--border-brutal)] text-center">
+                           <div className="font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest mb-1">{t('product_detail.cost_price')}</div>
                            <div className="font-mono font-bold text-lg">{product.costPriceExVat.toLocaleString('no-NO')} kr</div>
                         </div>
                     </div>
 
-                    <div className="bg-zinc-50 p-4 border-2 border-black space-y-4">
-                        <div className="flex justify-between items-center border-b border-black/10 pb-2">
-                           <span className="font-bold text-xs text-zinc-500 tracking-widest">{t('product_detail.vat_rate')}</span>
-                           <span className="font-mono font-bold text-black text-lg">{product.vatRate}%</span>
+                    <div className="bg-[var(--muted-bg)] p-4 border-2 border-[var(--border-brutal)] space-y-4">
+                        <div className="flex justify-between items-center border-b border-[var(--border-brutal)]/20 pb-2">
+                           <span className="font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest">{t('product_detail.vat_rate')}</span>
+                           <span className="font-mono font-bold text-lg">{product.vatRate}%</span>
                         </div>
-                        <div className="flex justify-between items-center border-b border-black/10 pb-2">
-                           <span className="font-bold text-xs text-zinc-500 tracking-widest">{t('product_detail.unit')}</span>
-                           <span className="font-bold text-black text-lg">{product.unit || t('inventory.unit_default')}</span>
+                        <div className="flex justify-between items-center border-b border-[var(--border-brutal)]/20 pb-2">
+                           <span className="font-bold text-xs text-zinc-500 dark:text-zinc-400 tracking-widest">{t('product_detail.unit')}</span>
+                           <span className="font-bold text-lg">{product.unit || t('inventory.unit_default')}</span>
                         </div>
                         {product.type !=='service' && (
                             <div className="flex justify-between items-center text-red-600">
@@ -190,9 +190,9 @@ export function ProductDetailSheet({ product, onClose }: { product: Product | nu
 
             {/* Sticky Action Footer */}
             {!isEditing && (
-              <div className="flex-none p-4 bg-white border-t-4 border-black sticky bottom-0 flex gap-4 pb-8 w-full z-10">
+              <div className="flex-none p-4 bg-[var(--card-bg)] border-t-4 border-[var(--border-brutal)] sticky bottom-0 flex gap-4 pb-8 w-full z-10">
                   <Button 
-                   className="flex-1 h-14 text-lg bg-black text-white hover:bg-zinc-800" 
+                   className="flex-1 h-14 text-lg bg-[var(--text-base)] text-[var(--bg-base)] hover:bg-[var(--text-base)]/85" 
                    onClick={() => setIsEditing(true)}
                  >
                     <FontAwesomeIcon icon={faEdit} className="mr-2" /> {t('product_detail.edit')}

@@ -36,7 +36,7 @@ export function InventoryList() {
 
   return (
     <div className="space-y-6 pb-20">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-4 border-black pb-4 gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-4 border-[var(--border-brutal)] pb-4 gap-4">
         <h1 className="text-3xl font-black tracking-widest">{t('inventory.title')}</h1>
         
         <Dialog.Root open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -48,7 +48,7 @@ export function InventoryList() {
           <Dialog.Portal>
             <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" />
             <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] bg-[var(--card-bg)] border-4 border-[var(--border-brutal)] p-6 shadow-[8px_8px_0_0_rgba(0,0,0,1)] dark:shadow-[8px_8px_0_0_rgba(24,24,27,1)] max-h-[90vh] overflow-y-auto outline-none">
-                <div className="flex justify-between items-center mb-6 border-b-2 border-black pb-2">
+                <div className="flex justify-between items-center mb-6 border-b-2 border-[var(--border-brutal)] pb-2 text-[var(--text-base)]">
                   <Dialog.Title className="text-2xl font-black tracking-widest">{t('inventory.new_item')}</Dialog.Title>
                   <Dialog.Close asChild>
                     <Button variant="outline" size="icon">
@@ -74,18 +74,18 @@ export function InventoryList() {
                className="w-full text-left active:scale-[0.98] transition-transform duration-100 ease-in-out focus:outline-none block"
             >
               <Card className={cn("hover:bg-[var(--muted-bg)] border-2 border-[var(--border-brutal)] transition-colors w-full h-full",
-                isLowStock &&"border-red-600 bg-red-50/30"
+                isLowStock &&"border-red-600 bg-red-50/30 dark:bg-red-950/20"
               )}>
                 <CardContent className="p-5 flex flex-col justify-between h-full gap-4">
                   <div>
                     <div className="flex justify-between items-start mb-2">
                       <FontAwesomeIcon icon={getProductIcon(product)} className="text-2xl text-zinc-400" />
-                      <span className="font-mono font-bold text-xs bg-zinc-200 px-2 py-1 rounded-sm text-zinc-700 tracking-widest">{product.sku}</span>
+                      <span className="font-mono font-bold text-xs bg-[var(--muted-bg)] border border-[var(--border-brutal)]/30 px-2 py-1 rounded-sm text-[var(--text-base)] opacity-85 tracking-widest">{product.sku}</span>
                     </div>
-                    <h3 className="font-bold text-xl leading-tight line-clamp-2">{product.name}</h3>
+                    <h3 className="font-bold text-xl leading-tight line-clamp-2 text-[var(--text-base)]">{product.name}</h3>
                   </div>
                   
-                  <div className="border-t-2 border-black/10 pt-3">
+                  <div className="border-t-2 border-[var(--border-brutal)]/20 pt-3">
                     <div className={cn("flex items-end", isService ?"justify-end" :"justify-between")}>
                       {!isService && (
                         <div>

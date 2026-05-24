@@ -107,8 +107,9 @@ export function SettingsForm() {
             </AccordionTrigger>
             <AccordionContent className="space-y-4">
               <div className="space-y-2">
-                <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_name')}</label>
+                <label htmlFor="input-companyName" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_name')}</label>
                 <input 
+                  id="input-companyName"
                   {...register('companyName')} 
                   className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                   placeholder="Mintech AS"
@@ -117,8 +118,9 @@ export function SettingsForm() {
               </div>
 
               <div className="space-y-2">
-                <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_org')}</label>
+                <label htmlFor="input-orgNumber" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_org')}</label>
                 <input 
+                  id="input-orgNumber"
                   {...register('orgNumber')} 
                   className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                   placeholder="123 456 789 MVA"
@@ -127,8 +129,9 @@ export function SettingsForm() {
               </div>
 
               <div className="space-y-2">
-                <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_address')}</label>
+                <label htmlFor="input-companyAddress" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_address')}</label>
                 <input 
+                  id="input-companyAddress"
                   {...register('companyAddress')} 
                   className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                   placeholder="Storgata 1"
@@ -138,8 +141,9 @@ export function SettingsForm() {
 
               <div className="flex flex-row gap-4">
                  <div className="space-y-2 w-1/3">
-                    <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_zip')}</label>
+                    <label htmlFor="input-companyZipCode" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_zip')}</label>
                     <input 
+                      id="input-companyZipCode"
                       {...register('companyZipCode')} 
                       className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                       placeholder="0000"
@@ -147,8 +151,9 @@ export function SettingsForm() {
                     {errors.companyZipCode && <p className="text-red-600 font-bold text-xs">{errors.companyZipCode.message}</p>}
                  </div>
                  <div className="space-y-2 flex-1">
-                    <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_city')}</label>
+                    <label htmlFor="input-companyCity" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.legal_city')}</label>
                     <input 
+                      id="input-companyCity"
                       {...register('companyCity')} 
                       className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                       placeholder="Oslo"
@@ -168,8 +173,9 @@ export function SettingsForm() {
             </AccordionTrigger>
             <AccordionContent className="space-y-4">
               <div className="space-y-2">
-                <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.payment_bank')}</label>
+                <label htmlFor="input-bankAccount" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.payment_bank')}</label>
                 <input 
+                  id="input-bankAccount"
                   {...register('bankAccount')} 
                   className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] text-xl"
                   placeholder="0000.00.00000"
@@ -178,8 +184,9 @@ export function SettingsForm() {
               </div>
 
               <div className="space-y-2">
-                <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.payment_vipps')}</label>
+                <label htmlFor="input-vippsNumber" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.payment_vipps')}</label>
                 <input 
+                  id="input-vippsNumber"
                   {...register('vippsNumber')} 
                   className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                   placeholder="12345"
@@ -188,15 +195,17 @@ export function SettingsForm() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                  <div className="space-y-2">
-                   <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.payment_iban')}</label>
+                   <label htmlFor="input-iban" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.payment_iban')}</label>
                    <input 
+                     id="input-iban"
                      {...register('iban')} 
                      className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                    />
                  </div>
                  <div className="space-y-2">
-                   <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.payment_swift')}</label>
+                   <label htmlFor="input-swift" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.payment_swift')}</label>
                    <input 
+                     id="input-swift"
                      {...register('swift')} 
                      className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                    />
@@ -215,8 +224,9 @@ export function SettingsForm() {
             <AccordionContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                  <div className="space-y-2">
-                   <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.system_next_inv')}</label>
+                   <label htmlFor="input-nextInvoiceNumber" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.system_next_inv')}</label>
                    <input 
+                     id="input-nextInvoiceNumber"
                      type="number"
                      disabled={hasInvoices}
                      {...register('nextInvoiceNumber')} 
@@ -228,8 +238,9 @@ export function SettingsForm() {
                  </div>
 
                  <div className="space-y-2">
-                   <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.system_mva')}</label>
+                   <label htmlFor="input-mvaTerm" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.system_mva')}</label>
                    <select 
+                     id="input-mvaTerm"
                      {...register('mvaTerm')} 
                      className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                    >
@@ -242,8 +253,9 @@ export function SettingsForm() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.system_credit')}</label>
+                  <label htmlFor="input-defaultCreditDays" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.system_credit')}</label>
                   <input 
+                    id="input-defaultCreditDays"
                     type="number"
                     {...register('defaultCreditDays')} 
                     className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] max-w-[150px]"
@@ -252,8 +264,9 @@ export function SettingsForm() {
                 </div>
 
                  <div className="space-y-2">
-                   <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.system_lang')}</label>
+                   <label htmlFor="input-language" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.system_lang')}</label>
                    <select 
+                     id="input-language"
                      {...register('language')} 
                      className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                    >
@@ -275,8 +288,9 @@ export function SettingsForm() {
             </AccordionTrigger>
             <AccordionContent className="space-y-4">
               <div className="space-y-2">
-                <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.profile_logo')}</label>
+                <label htmlFor="input-logoUrl" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.profile_logo')}</label>
                 <input 
+                  id="input-logoUrl"
                   {...register('logoUrl')} 
                   className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
                   placeholder="https://example.com/logo.png"
@@ -285,8 +299,9 @@ export function SettingsForm() {
               </div>
 
               <div className="space-y-2">
-                <label className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.profile_note')}</label>
+                <label htmlFor="input-defaultNote" className="font-bold text-sm tracking-wider text-zinc-500">{t('settings.profile_note')}</label>
                 <textarea 
+                  id="input-defaultNote"
                   {...register('defaultNote')} 
                   rows={3}
                   className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] resize-none"

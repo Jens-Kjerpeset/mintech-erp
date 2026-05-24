@@ -48,13 +48,13 @@ export function InvoiceList() {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'paid':
-        return <FontAwesomeIcon icon={faCheckCircle} className="text-green-600 text-3xl" />;
+        return <><FontAwesomeIcon icon={faCheckCircle} className="text-green-600 text-3xl" /><span className="sr-only">Paid</span></>;
       case 'sent':
-        return <FontAwesomeIcon icon={faClock} className="text-yellow-500 text-3xl" />;
+        return <><FontAwesomeIcon icon={faClock} className="text-yellow-500 text-3xl" /><span className="sr-only">Sent</span></>;
       case 'overdue':
-        return <FontAwesomeIcon icon={faTimesCircle} className="text-red-600 text-3xl" />;
+        return <><FontAwesomeIcon icon={faTimesCircle} className="text-red-600 text-3xl" /><span className="sr-only">Overdue</span></>;
       default:
-        return <FontAwesomeIcon icon={faClock} className="text-zinc-400 text-3xl" />;
+        return <><FontAwesomeIcon icon={faClock} className="text-zinc-400 text-3xl" /><span className="sr-only">Unknown</span></>;
     }
   };
 
@@ -74,6 +74,7 @@ export function InvoiceList() {
           <div key={month} className="flex flex-col gap-3">
             <button
               onClick={() => toggleMonth(month)}
+              aria-expanded={expandedMonths[month] ?? false}
               className="bg-[var(--text-base)] text-[var(--bg-base)] px-4 py-3 font-black text-xl tracking-widest text-left flex justify-between items-center active:scale-95 transition-transform border-4 border-[var(--border-brutal)] group"
             >
               <span>{month}</span>

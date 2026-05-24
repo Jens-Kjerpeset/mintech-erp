@@ -81,12 +81,12 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50 p-4 border-2 border-black">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[var(--muted-bg)] p-4 border-2 border-[var(--border-brutal)]">
         <div className="space-y-2 col-span-full mb-2">
           <label className="font-bold text-sm tracking-wider">{t('product_form.type')}</label>
            <select 
             {...register('type')} 
-            className="w-full border-2 border-black px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white tracking-widest text-sm"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] tracking-widest text-sm"
           >
             <option value="physical">{t('product_form.type_physical')}</option>
             <option value="service">{t('product_form.type_service')}</option>
@@ -97,7 +97,7 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
           <label className="font-bold text-sm tracking-wider">{t('product_form.name')}</label>
           <input 
             {...register('name')} 
-            className="w-full border-2 border-black px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           />
           {errors.name && <p className="text-red-600 font-bold text-xs">{errors.name.message}</p>}
         </div>
@@ -106,7 +106,7 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
           <label className="font-bold text-sm tracking-wider">{t('product_form.sku')}</label>
           <input 
             {...register('sku')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           />
           {errors.sku && <p className="text-red-600 font-bold text-xs">{errors.sku.message}</p>}
         </div>
@@ -116,7 +116,7 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
           <input 
             {...register('unit')} 
             placeholder={t('product_form.unit_placeholder')}
-            className="w-full border-2 border-black px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           />
           {errors.unit && <p className="text-red-600 font-bold text-xs">{errors.unit.message}</p>}
         </div>
@@ -126,7 +126,7 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
           <input 
              type="number" step="0.01"
             {...register('costPriceExVat')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           />
           {errors.costPriceExVat && <p className="text-red-600 font-bold text-xs">{errors.costPriceExVat.message}</p>}
         </div>
@@ -136,7 +136,7 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
           <input 
              type="number" step="0.01"
             {...register('salesPriceIncVat')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           />
           {errors.salesPriceIncVat && <p className="text-red-600 font-bold text-xs">{errors.salesPriceIncVat.message}</p>}
         </div>
@@ -145,12 +145,12 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
           <label className="font-bold text-sm tracking-wider">{t('product_form.vat_rate')}</label>
           <select 
             {...register('vatRate')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           >
-            <option value={25}>{t('product_form.vat_25')}</option>
-            <option value={15}>{t('product_form.vat_15')}</option>
-            <option value={12}>{t('product_form.vat_12')}</option>
-            <option value={0}>{t('product_form.vat_0')}</option>
+            <option value={25} className="bg-[var(--card-bg)] text-[var(--text-base)]">{t('product_form.vat_25')}</option>
+            <option value={15} className="bg-[var(--card-bg)] text-[var(--text-base)]">{t('product_form.vat_15')}</option>
+            <option value={12} className="bg-[var(--card-bg)] text-[var(--text-base)]">{t('product_form.vat_12')}</option>
+            <option value={0} className="bg-[var(--card-bg)] text-[var(--text-base)]">{t('product_form.vat_0')}</option>
           </select>
           {errors.vatRate && <p className="text-red-600 font-bold text-xs">{errors.vatRate.message}</p>}
         </div>
@@ -159,11 +159,11 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
           <label className="font-bold text-sm tracking-wider">{t('product_form.supplier')}</label>
            <select 
             {...register('supplierId')} 
-            className="w-full border-2 border-black px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
           >
-            <option value="">{t('product_form.supplier_none')}</option>
+            <option value="" className="bg-[var(--card-bg)] text-[var(--text-base)]">{t('product_form.supplier_none')}</option>
             {contacts?.filter(c => c.relationType ==='Leverandør').map((contact) => (
-               <option key={contact.id} value={contact.id}>{contact.name} ({contact.orgNumber})</option>
+               <option key={contact.id} value={contact.id} className="bg-[var(--card-bg)] text-[var(--text-base)]">{contact.name} ({contact.orgNumber})</option>
             ))}
           </select>
         </div>
@@ -171,20 +171,20 @@ export function ProductForm({ onSuccess, initialData }: { onSuccess?: () => void
         {selectedType ==='physical' && (
           <>
             <div className="space-y-2">
-              <label className="font-bold text-sm tracking-wider text-black">{t('product_form.active_stock')}</label>
+              <label className="font-bold text-sm tracking-wider text-[var(--text-base)]">{t('product_form.active_stock')}</label>
               <input 
                  type="number"
                 {...register('stockQuantity')} 
-                className="w-full border-2 border-black px-4 py-3 font-mono font-black text-xl focus:outline-none focus:ring-2 focus:ring-black bg-white"
+                className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-black text-xl focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="font-bold text-sm tracking-wider text-black">{t('product_form.warning_limit')}</label>
+              <label className="font-bold text-sm tracking-wider text-[var(--text-base)]">{t('product_form.warning_limit')}</label>
               <input 
                  type="number"
                 {...register('warningLimit')} 
-                className="w-full border-2 border-black px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-black bg-white"
+                className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)]"
               />
             </div>
           </>

@@ -72,13 +72,13 @@ export function ZReportForm({ onSuccess }: { onSuccess?: () => void }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <p className="text-xs font-bold tracking-widest text-zinc-500 mb-6 border-l-4 border-black pl-3 py-1">
+      <p className="text-xs font-bold tracking-widest text-zinc-500 dark:text-zinc-400 mb-6 border-l-4 border-[var(--border-brutal)] pl-3 py-1">
         {t('zreport_form.info_text')}
       </p>
 
       {cashDifference !== 0 && (
         <div className={cn(
-          "p-4 border-4 border-black font-black tracking-widest text-lg flex justify-between items-center mb-4",
+          "p-4 border-4 border-[var(--border-brutal)] font-black tracking-widest text-lg flex justify-between items-center mb-4",
           cashDifference < 0 ? "bg-red-500 text-white" : "bg-yellow-400 text-black"
         )}>
           <span>{cashDifference < 0 ? t('zreports.shortage') : t('zreports.surplus')}</span>
@@ -86,13 +86,13 @@ export function ZReportForm({ onSuccess }: { onSuccess?: () => void }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50 p-4 border-4 border-black">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[var(--muted-bg)] p-4 border-4 border-[var(--border-brutal)]">
         <div className="space-y-2">
           <label className="font-bold text-sm tracking-wider">{t('zreport_form.card_sales')}</label>
           <input 
             type="number" step="0.01"
             {...register('cardSales')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-black relative z-10"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] relative z-10"
           />
           {errors.cardSales && <p className="text-red-600 font-bold text-xs">{errors.cardSales.message}</p>}
         </div>
@@ -102,17 +102,17 @@ export function ZReportForm({ onSuccess }: { onSuccess?: () => void }) {
           <input 
              type="number" step="0.01"
             {...register('vippsSales')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-black relative z-10"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] relative z-10"
           />
           {errors.vippsSales && <p className="text-red-600 font-bold text-xs">{errors.vippsSales.message}</p>}
         </div>
 
         <div className="space-y-2">
-          <label className="font-bold text-sm tracking-wider text-zinc-500">{t('zreport_form.expected_cash')}</label>
+          <label className="font-bold text-sm tracking-wider text-zinc-500 dark:text-zinc-400">{t('zreport_form.expected_cash')}</label>
           <input 
              type="number" step="0.01"
             {...register('expectedCash')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-bold text-zinc-500 bg-zinc-200 focus:outline-none relative z-10"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-bold text-zinc-500 dark:text-zinc-400 bg-[var(--muted-bg)] focus:outline-none relative z-10"
           />
         </div>
 
@@ -121,12 +121,12 @@ export function ZReportForm({ onSuccess }: { onSuccess?: () => void }) {
           <input 
              type="number" step="0.01"
             {...register('actualCash')} 
-            className="w-full border-2 border-black px-4 py-3 font-mono font-black text-xl focus:outline-none focus:ring-2 focus:ring-black relative z-10"
+            className="w-full border-2 border-[var(--border-brutal)] px-4 py-3 font-mono font-black text-xl focus:outline-none focus:ring-2 focus:ring-[var(--border-brutal)] bg-[var(--card-bg)] text-[var(--text-base)] relative z-10"
           />
         </div>
       </div>
 
-      <div className="bg-black text-white p-4 flex justify-between items-center text-xl tracking-widest font-black">
+      <div className="bg-[var(--text-base)] text-[var(--bg-base)] p-4 flex justify-between items-center text-xl tracking-widest font-black border-2 border-[var(--border-brutal)]">
          <span>{t('zreport_form.gross_sales')}</span>
          <span className="font-mono">{grossSales.toLocaleString('no-NO')} kr</span>
       </div>
