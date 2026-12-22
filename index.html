@@ -1,8 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Mintech ERP — Local-first Norwegian accounting, invoicing, inventory, POS Z-reports, and SAF-T Financial export."
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('mintech-theme-storage');
+          var theme = raw ? JSON.parse(raw)?.state?.theme : 'system';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = theme === 'dark' || theme === 'light' ? theme : (prefersDark ? 'dark' : 'light');
+          if (meta) {
+            meta.content = theme === 'dark' || theme === 'light' ? theme : 'light dark';
+          }
+          document.documentElement.classList.toggle('dark', resolved === 'dark');
+          document.documentElement.classList.toggle('light', resolved === 'light');
+        } catch (_e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Mintech ERP</title>
   </head>

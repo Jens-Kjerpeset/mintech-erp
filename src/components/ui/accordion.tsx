@@ -1,81 +1,150 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useId, useState } from 'react';
 import { cn } from '../../lib/utils';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
-// Mimics @radix-ui/react-accordion structure for local-first architecture
-const AccordionContext = createContext<{
+interface AccordionContextValue {
   value: string | undefined;
   onValueChange: (value: string) => void;
-} | null>(null);
+}
 
-export const Accordion = ({ type = "single", collapsible = true, className, children, ...props }: any) => {
-  const [value, setValue] = useState<string | undefined>(undefined);
-  
+const AccordionContext = createContext<AccordionContextValue | null>(null);
+
+interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
+  type?: 'single';
+  collapsible?: boolean;
+  value?: string | undefined;
+  defaultValue?: string;
+  onValueChange?: (value: string | undefined) => void;
+}
+
+export function Accordion({
+  collapsible = true,
+  value: controlledValue,
+  defaultValue,
+  onValueChange,
+  className,
+  children,
+  ...props
+}: AccordionProps) {
+  const [uncontrolledValue, setUncontrolledValue] = useState<string | undefined>(defaultValue);
+  const isControlled = controlledValue !== undefined || onValueChange !== undefined;
+  const activeValue = isControlled ? controlledValue : uncontrolledValue;
+
+  const handleToggle = (itemValue: string) => {
+    const nextValue = activeValue === itemValue && collapsible ? undefined : itemValue;
+    if (!isControlled) {
+      setUncontrolledValue(nextValue);
+    }
+    onValueChange?.(nextValue);
+  };
+
   return (
-    <AccordionContext.Provider value={{
-      value,
-      onValueChange: (itemValue) => {
-        setValue(value === itemValue && collapsible ? undefined : itemValue);
-      }
-    }}>
-      <div className={cn("space-y-4", className)} {...props}>
+    <AccordionContext.Provider value={{ value: activeValue, onValueChange: handleToggle }}>
+      <div className={cn('space-y-4', className)} {...props}>
         {children}
       </div>
     </AccordionContext.Provider>
   );
-};
+}
 
-const AccordionItemContext = createContext<{ value: string; } | null>(null);
+interface AccordionItemContextValue {
+  value: string;
+  triggerId: string;
+  contentId: string;
+}
 
-export const AccordionItem = ({ value, className, children, ...props }: any) => {
+const AccordionItemContext = createContext<AccordionItemContextValue | null>(null);
+
+interface AccordionItemProps extends React.HTMLAttributes<HTMLDivElement> {
+  value: string;
+}
+
+export function AccordionItem({ value, className, children, ...props }: AccordionItemProps) {
+  const baseId = useId();
+  const triggerId = `${baseId}-trigger`;
+  const contentId = `${baseId}-content`;
+
   return (
-    <AccordionItemContext.Provider value={{ value }}>
-      <div className={cn("border-4 border-[var(--border-brutal)] bg-[var(--card-bg)] shadow-[4px_4px_0_0_rgba(0,0,0,1)] dark:shadow-[4px_4px_0_0_rgba(24,24,27,1)]", className)} {...props}>
+    <AccordionItemContext.Provider value={{ value, triggerId, contentId }}>
+      <div
+        className={cn(
+          'border-4 border-[var(--border-brutal)] bg-[var(--card-bg)] shadow-[4px_4px_0_0_var(--shadow-brutal)]',
+          className
+        )}
+        {...props}
+      >
         {children}
       </div>
     </AccordionItemContext.Provider>
   );
-};
+}
 
-export const AccordionTrigger = ({ className, children, ...props }: any) => {
-  const { value: selectedValue, onValueChange } = useContext(AccordionContext)!;
-  const { value: itemValue } = useContext(AccordionItemContext)!;
-  const isOpen = selectedValue === itemValue;
+type AccordionTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
+
+export function AccordionTrigger({ className, children, ...props }: AccordionTriggerProps) {
+  const accordion = useContext(AccordionContext);
+  const item = useContext(AccordionItemContext);
+  if (!accordion || !item) {
+    throw new Error('AccordionTrigger must be used inside AccordionItem and Accordion');
+  }
+
+  const isOpen = accordion.value === item.value;
 
   return (
-    <button
-      type="button"
-      onClick={() => onValueChange(itemValue)}
-      className={cn(
-        "flex w-full items-center justify-between p-5 font-black tracking-widest text-lg transition-all hover:bg-[var(--muted-bg)] focus:outline-none [&[data-state=open]>svg]:rotate-180",
-        className
-      )}
-      data-state={isOpen ? "open" : "closed"}
-      {...props}
-    >
-      {children}
-      <FontAwesomeIcon 
-        icon={faChevronDown} 
-        className="h-5 w-5 shrink-0 transition-transform duration-200" 
-      />
-    </button>
+    <h2 className="m-0">
+      <button
+        id={item.triggerId}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={item.contentId}
+        onClick={() => accordion.onValueChange(item.value)}
+        className={cn(
+          'flex w-full items-center justify-between p-5 font-black tracking-widest text-lg transition-colors hover:bg-[var(--muted-bg)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--text-base)] cursor-pointer text-left',
+          className
+        )}
+        data-state={isOpen ? 'open' : 'closed'}
+        {...props}
+      >
+        {children}
+        <FontAwesomeIcon
+          icon={faChevronDown}
+          aria-hidden="true"
+          className={cn(
+            'h-5 w-5 shrink-0 transition-transform duration-200',
+            isOpen && 'rotate-180'
+          )}
+        />
+      </button>
+    </h2>
   );
-};
+}
 
-export const AccordionContent = ({ className, children, ...props }: any) => {
-  const { value: selectedValue } = useContext(AccordionContext)!;
-  const { value: itemValue } = useContext(AccordionItemContext)!;
-  const isOpen = selectedValue === itemValue;
+type AccordionContentProps = React.HTMLAttributes<HTMLDivElement>;
 
-  if (!isOpen) return null;
+export function AccordionContent({ className, children, ...props }: AccordionContentProps) {
+  const accordion = useContext(AccordionContext);
+  const item = useContext(AccordionItemContext);
+  if (!accordion || !item) {
+    throw new Error('AccordionContent must be used inside AccordionItem and Accordion');
+  }
+
+  const isOpen = accordion.value === item.value;
 
   return (
     <div
-      className={cn("p-5 pt-0 border-t-2 border-[var(--border-brutal)] opacity-80", className)}
+      id={item.contentId}
+      role="region"
+      aria-labelledby={item.triggerId}
+      hidden={!isOpen}
+      className={cn(
+        'p-5 pt-0 border-t-2 border-[var(--border-brutal)]',
+        !isOpen && 'hidden',
+        className
+      )}
       {...props}
     >
       <div className="pt-4">{children}</div>
     </div>
   );
-};
+}

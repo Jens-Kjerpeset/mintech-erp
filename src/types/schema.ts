@@ -22,6 +22,7 @@ export interface InvoiceItem {
 
 export interface Invoice {
   id: string;
+  invoiceNumber?: number;
   clientName: string;
   clientEmail?: string;
   issueDate: string;
@@ -30,14 +31,14 @@ export interface Invoice {
   subtotal: number;
   taxRate: number;
   total: number;
-  status: 'sent' | 'paid' | 'overdue' | string;
+  status: 'sent' | 'paid' | 'overdue' | (string & {});
   notes?: string;
 }
 
 export interface Contact {
   id: string;
   name: string;
-  relationType: 'Kunde' | 'Leverandør' | string;
+  relationType: 'Kunde' | 'Leverandør' | (string & {});
   orgNumber: string;
   contactPerson: string;
   email?: string;
@@ -85,7 +86,7 @@ export interface ZReport {
 }
 
 export interface Settings {
-  id: 'default' | string;
+  id: 'default' | (string & {});
   companyName: string;
   orgNumber: string;
   companyAddress: string;
@@ -100,10 +101,10 @@ export interface Settings {
   nextInvoiceNumber: number;
   defaultNote: string;
   priceDisplay: string;
-  mvaTerm: string;
+  mvaTerm: 'BiMonthly' | 'Yearly' | (string & {});
   fiscalYear: string;
   psd2Connected: boolean;
   izettleConnected: boolean;
   altinnConnected: boolean;
-  language: string;
+  language: 'no' | 'en';
 }
